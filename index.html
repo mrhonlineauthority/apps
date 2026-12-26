@@ -1,223 +1,708 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GPA ক্যালকুলেটর</title>
-<style>
-  /* Gradient Background */
-  body{
-    font-family:sans-serif;
-    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
-    padding:20px;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern GPA Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #0ea5e9;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --bg-gradient: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f0f9ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 20px 40px -15px rgba(79, 70, 229, 0.15);
+    }
 
-  /* Main Container */
-  .container{
-    max-width:650px;
-    width:100%;
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeIn 1s ease;
-  }
-  .container:hover{
-    transform: scale(1.02);
-    box-shadow:0 12px 30px rgba(0,0,0,0.25);
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-  /* Heading */
-  h1{
-    text-align:center;
-    color:#ff4f8b;
-    margin-bottom:20px;
-    font-size:26px;
-    font-weight:700;
-    letter-spacing:1px;
-    animation: slideDown 1s ease;
-  }
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-  /* Table wrapper */
-  .table-wrapper{overflow-x:auto;}
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin-bottom:15px;
-    min-width:400px;
-  }
-  th, td{
-    border:1px solid #ddd;
-    padding:10px;
-    text-align:center;
-    font-size:15px;
-    transition: background 0.3s ease;
-  }
-  th{
-    background:#ff4f8b;
-    color:#fff;
-  }
-  tr:hover td{
-    background:#fff0f5;
-  }
+    .app-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeUp 0.5s ease-out;
+    }
 
-  input[type=number], input[type=text]{
-    width:110px;
-    padding:7px;
-    border-radius:6px;
-    border:1px solid #ccc;
-    text-align:center;
-    font-size:14px;
-    transition: all 0.3s ease;
-  }
-  input[type=text]{text-align:left;}
-  input:focus{
-    border-color:#ff4f8b;
-    box-shadow:0 0 6px rgba(255,79,139,0.5);
-    outline:none;
-  }
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
 
-  /* Buttons */
-  .btn-group{text-align:center;}
-  button{
-    background: linear-gradient(45deg,#ff6fa3,#ff4f8b);
-    color:#fff;
-    border:none;
-    padding:10px 18px;
-    border-radius:25px;
-    cursor:pointer;
-    font-size:15px;
-    margin:8px;
-    display:inline-block;
-    width:auto;
-    font-weight:bold;
-    transition: all 0.3s ease;
-    position:relative;
-    overflow:hidden;
-  }
-  button:hover{
-    background: linear-gradient(45deg,#ff4f8b,#ff6fa3);
-    transform: translateY(-2px);
-    box-shadow:0 5px 15px rgba(255,79,139,0.4);
-  }
+    .header-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
 
-  /* Result */
-  .result{
-    margin-top:20px;
-    text-align:center;
-    font-size:17px;
-    font-weight:bold;
-    color:#333;
-    white-space:pre-line;
-    opacity:0;
-    animation: fadeIn 1s ease forwards;
-    animation-delay:0.2s;
-  }
+    .app-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
 
-  /* Animations */
-  @keyframes fadeIn{
-    from{opacity:0;transform:translateY(20px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-  @keyframes slideDown{
-    from{opacity:0;transform:translateY(-20px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-</style>
+    .app-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Main Content */
+    .app-body {
+      padding: 24px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    thead {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 14px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: left;
+    }
+
+    th.center, td.center {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    td {
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    /* Inputs */
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fff;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    input[type="number"] {
+      text-align: center;
+      max-width: 120px;
+    }
+
+    /* Delete Button */
+    .btn-delete {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-left {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #eef2ff;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Alert Message */
+    .alert {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--danger-bg);
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Result Section */
+    .result-section {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+      animation: fadeUp 0.4s ease-out;
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card.failed {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border-color: #fecaca;
+    }
+
+    .summary-info h2 {
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .gpa-badge {
+      background: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      min-width: 130px;
+    }
+
+    .gpa-badge .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .gpa-badge .value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .summary-card.failed .gpa-badge .value {
+      color: var(--danger);
+    }
+
+    /* Result Breakdown Grid */
+    .breakdown-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .subject-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subject-card .sub-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .subject-card .sub-marks {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .grade-pill {
+      text-align: right;
+    }
+
+    .grade-pill .grade {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: #065f46;
+      margin-bottom: 3px;
+    }
+
+    .grade-pill .grade.fail {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .grade-pill .point {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .app-body {
+        padding: 16px;
+      }
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .actions-left {
+        flex-direction: column;
+      }
+      .btn {
+        justify-content: center;
+      }
+      .summary-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .summary-info h2 {
+        justify-content: center;
+      }
+      .gpa-badge {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>✨ GPA ক্যালকুলেটর ✨</h1>
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+        </svg>
+      </div>
+      <h1>GPA Calculator</h1>
+      <p>Easily and accurately calculate your subject grades and overall GPA</p>
+    </header>
 
-  <form id="gpaForm">
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>বিষয়</th>
-            <th>পূর্ণ মার্কস</th>
-            <th>আপনার মার্কস</th>
-          </tr>
-        </thead>
-        <tbody id="subjectTable">
-          <tr>
-            <td><input type="text" placeholder="সাবজেক্ট ১" required></td>
-            <td><input type="number" placeholder="100" min="1" required></td>
-            <td><input type="number" placeholder="0" min="0" required></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="btn-group">
-      <button type="button" id="addSubject">+ সাবজেক্ট যোগ করুন</button>
-      <button type="submit">📊 GPA হিসাব করুন</button>
-    </div>
-  </form>
+    <!-- Body -->
+    <section class="app-body">
+      <div class="alert" id="alertBox" role="alert">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="alertText"></span>
+      </div>
 
-  <div class="result" id="result"></div>
-</div>
+      <form id="gpaForm">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Name</th>
+                <th class="center">Full Marks</th>
+                <th class="center">Obtained Marks</th>
+                <th class="center" style="width: 70px;">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="subjectTable">
+              <tr>
+                <td><input type="text" class="sub-input" placeholder="e.g. Mathematics" required></td>
+                <td class="center"><input type="number" class="full-input" placeholder="100" value="100" min="1" required></td>
+                <td class="center"><input type="number" class="obt-input" placeholder="0" min="0" step="any" required></td>
+                <td class="center">
+                  <button type="button" class="btn-delete" title="Remove subject" onclick="removeRow(this)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      <line x1="10" y1="11" x2="10" y2="17"></line>
+                      <line x1="14" y1="11" x2="14" y2="17"></line>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-<script>
-const subjectTable = document.getElementById('subjectTable');
-const addSubjectBtn = document.getElementById('addSubject');
-const gpaForm = document.getElementById('gpaForm');
-const resultDiv = document.getElementById('result');
+        <div class="actions">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline" id="addSubject">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Subject
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Reset
+            </button>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="16" y1="14" x2="16" y2="18"></line>
+              <path d="M16 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M8 14h.01"></path>
+              <path d="M12 18h.01"></path>
+              <path d="M8 18h.01"></path>
+            </svg>
+            Calculate GPA
+          </button>
+        </div>
+      </form>
 
-// সাবজেক্ট যোগ করার বাটন
-addSubjectBtn.addEventListener('click', () => {
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input type="text" placeholder="সাবজেক্ট নাম" required></td>
-    <td><input type="number" placeholder="100" min="1" required></td>
-    <td><input type="number" placeholder="0" min="0" required></td>
-  `;
-  subjectTable.appendChild(tr);
-});
+      <!-- Result Section -->
+      <div class="result-section" id="resultSection">
+        <div class="summary-card" id="summaryCard">
+          <div class="summary-info">
+            <h2 id="summaryTitle">
+              <!-- SVG Icon dynamically injected -->
+            </h2>
+            <p id="summaryDesc"></p>
+          </div>
+          <div class="gpa-badge">
+            <span class="label">Total GPA</span>
+            <span class="value" id="finalGpaValue">0.00</span>
+          </div>
+        </div>
 
-// GPA হিসাব করার ফাংশন
-gpaForm.addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const rows = subjectTable.querySelectorAll('tr');
-  let totalGpa=0;
-  let count=0;
-  let message = '';
+        <div class="breakdown-list" id="breakdownList"></div>
+      </div>
+    </section>
+  </main>
 
-  rows.forEach((row)=>{
-    const inputs = row.querySelectorAll('input');
-    const name = inputs[0].value;
-    const fullMark = parseFloat(inputs[1].value);
-    const obtained = parseFloat(inputs[2].value);
-    if(isNaN(fullMark) || isNaN(obtained) || fullMark <=0 || obtained <0){
-      message += `${name} এ ভুল ইনপুট\n`;
-      return;
+  <script>
+    const subjectTable = document.getElementById('subjectTable');
+    const addSubjectBtn = document.getElementById('addSubject');
+    const resetBtn = document.getElementById('resetBtn');
+    const gpaForm = document.getElementById('gpaForm');
+    const alertBox = document.getElementById('alertBox');
+    const alertText = document.getElementById('alertText');
+    const resultSection = document.getElementById('resultSection');
+    const summaryCard = document.getElementById('summaryCard');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryDesc = document.getElementById('summaryDesc');
+    const finalGpaValue = document.getElementById('finalGpaValue');
+    const breakdownList = document.getElementById('breakdownList');
+
+    // Create a new row
+    function createRow(placeholder = 'New Subject') {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" class="sub-input" placeholder="${placeholder}" required></td>
+        <td class="center"><input type="number" class="full-input" placeholder="100" value="100" min="1" required></td>
+        <td class="center"><input type="number" class="obt-input" placeholder="0" min="0" step="any" required></td>
+        <td class="center">
+          <button type="button" class="btn-delete" title="Remove subject" onclick="removeRow(this)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+          </button>
+        </td>
+      `;
+      return tr;
     }
-    const percent = (obtained/fullMark)*100;
-    let gpa=0;
-    let grade='';
-    if(percent>=80){ gpa=5; grade='A+';}
-    else if(percent>=70){ gpa=4; grade='A';}
-    else if(percent>=60){ gpa=3.5; grade='A-';}
-    else if(percent>=50){ gpa=3; grade='B';}
-    else if(percent>=40){ gpa=2; grade='C';}
-    else if(percent>=33){ gpa=1; grade='D';}
-    else{ gpa=0; grade='F';}
 
-    totalGpa += gpa;
-    count++;
-    message += `${name}: GPA ${gpa} → Grade ${grade}\n`;
-  });
+    // Show alert message
+    function showAlert(msg) {
+      alertText.textContent = msg;
+      alertBox.style.display = 'flex';
+    }
 
-  const finalGpa = (totalGpa/count).toFixed(2);
-  message += `\n🎯 মোট GPA: ${finalGpa}`;
-  resultDiv.textContent = message;
-});
-</script>
+    function hideAlert() {
+      alertBox.style.display = 'none';
+    }
 
+    // Add subject row
+    addSubjectBtn.addEventListener('click', () => {
+      hideAlert();
+      const count = subjectTable.querySelectorAll('tr').length + 1;
+      subjectTable.appendChild(createRow(`Subject ${count}`));
+    });
+
+    // Remove subject row
+    function removeRow(btn) {
+      const rows = subjectTable.querySelectorAll('tr');
+      if (rows.length <= 1) {
+        showAlert('At least one subject is required.');
+        return;
+      }
+      hideAlert();
+      btn.closest('tr').remove();
+    }
+
+    // Reset form
+    resetBtn.addEventListener('click', () => {
+      hideAlert();
+      subjectTable.innerHTML = '';
+      subjectTable.appendChild(createRow('e.g. Mathematics'));
+      resultSection.style.display = 'none';
+    });
+
+    // Calculate GPA
+    gpaForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const rows = subjectTable.querySelectorAll('tr');
+      let totalGpa = 0;
+      let count = 0;
+      let hasFailed = false;
+      let errorMsg = '';
+      let cardsHTML = '';
+
+      for (const row of rows) {
+        const name = row.querySelector('.sub-input').value.trim();
+        const fullMark = parseFloat(row.querySelector('.full-input').value);
+        const obtained = parseFloat(row.querySelector('.obt-input').value);
+
+        if (isNaN(fullMark) || isNaN(obtained) || fullMark <= 0 || obtained < 0) {
+          errorMsg = `Please enter valid marks for "${name || 'Subject'}".`;
+          break;
+        }
+
+        if (obtained > fullMark) {
+          errorMsg = `Obtained marks for "${name}" cannot exceed full marks.`;
+          break;
+        }
+
+        const percent = (obtained / fullMark) * 100;
+        let gpa = 0;
+        let grade = '';
+
+        if (percent >= 80) { gpa = 5.0; grade = 'A+'; }
+        else if (percent >= 70) { gpa = 4.0; grade = 'A'; }
+        else if (percent >= 60) { gpa = 3.5; grade = 'A-'; }
+        else if (percent >= 50) { gpa = 3.0; grade = 'B'; }
+        else if (percent >= 40) { gpa = 2.0; grade = 'C'; }
+        else if (percent >= 33) { gpa = 1.0; grade = 'D'; }
+        else { gpa = 0.0; grade = 'F'; hasFailed = true; }
+
+        totalGpa += gpa;
+        count++;
+
+        cardsHTML += `
+          <div class="subject-card">
+            <div>
+              <div class="sub-name">${name}</div>
+              <div class="sub-marks">${obtained}/${fullMark} (${percent.toFixed(1)}%)</div>
+            </div>
+            <div class="grade-pill">
+              <span class="grade ${grade === 'F' ? 'fail' : ''}">${grade}</span>
+              <span class="point">GPA: ${gpa.toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (errorMsg) {
+        showAlert(errorMsg);
+        resultSection.style.display = 'none';
+        return;
+      }
+
+      const finalGpa = hasFailed ? '0.00' : (totalGpa / count).toFixed(2);
+      finalGpaValue.textContent = finalGpa;
+
+      if (hasFailed) {
+        summaryCard.classList.add('failed');
+        summaryTitle.innerHTML = `
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          Result: Failed
+        `;
+        summaryDesc.textContent = `One or more subjects out of ${count} received an 'F' grade.`;
+      } else {
+        summaryCard.classList.remove('failed');
+        summaryTitle.innerHTML = `
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          Result Calculated Successfully
+        `;
+        summaryDesc.textContent = `Average GPA calculated across ${count} subject(s).`;
+      }
+
+      breakdownList.innerHTML = cardsHTML;
+      resultSection.style.display = 'block';
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
 </body>
-  </html>
+</html>
